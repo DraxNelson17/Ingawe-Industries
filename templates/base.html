@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Ingawe Enterprise{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='images/logo.png') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="{{ url_for('home') }}" class="brand">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Ingawe Enterprise logo">
+        <span class="brand-text">Ingawe Enterprise</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">&#9776;</button>
+      <nav><ul id="navMenu">
+        <li><a href="{{ url_for('home') }}" class="{{ 'active' if active_page == 'home' }}">Home</a></li>
+        <li><a href="{{ url_for('about') }}" class="{{ 'active' if active_page == 'about' }}">About</a></li>
+        <li><a href="{{ url_for('services') }}" class="{{ 'active' if active_page == 'services' }}">What We Do</a></li>
+        <li><a href="{{ url_for('contact') }}" class="{{ 'active' if active_page == 'contact' }}">Contact</a></li>
+      </ul></nav>
+    </div>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer>
+    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Ingawe Enterprise logo" style="height:44px;margin:0 auto 14px;">
+    <div class="brand-text">Ingawe Enterprise</div>
+    <p>Building Opportunities, Delivering Excellence</p>
+    <p>+27 76 214 8176 &nbsp;|&nbsp; <a href="mailto:nonzwakazim2@gmail.com">nonzwakazim2@gmail.com</a></p>
+    <div class="footer-bottom">&copy; {{ 2026 }} Ingawe Enterprise. All rights reserved.</div>
+  </footer>
+  <script>
+    const navToggle = document.getElementById('navToggle');
+    const navMenu = document.getElementById('navMenu');
+    navToggle.addEventListener('click', () => navMenu.classList.toggle('open'));
+  </script>
+</body>
+</html>
