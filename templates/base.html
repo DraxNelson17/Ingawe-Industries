@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}Ingawe Enterprise{% endblock %}</title>
-  <link rel="icon" href="{{ url_for('static', filename='images/logo.png') }}">
+  <link rel="icon" href="{{ url_for('static', filename='images/logo.svg') }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
@@ -13,7 +13,7 @@
   <header>
     <div class="nav-wrap">
       <a href="{{ url_for('home') }}" class="brand">
-        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Ingawe Enterprise logo">
+        <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="Ingawe Enterprise logo">
         <span class="brand-text">Ingawe Enterprise</span>
       </a>
       <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">&#9776;</button>
@@ -27,7 +27,7 @@
   </header>
   <main>{% block content %}{% endblock %}</main>
   <footer>
-    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Ingawe Enterprise logo" style="height:44px;margin:0 auto 14px;">
+    <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="Ingawe Enterprise logo" style="height:44px;margin:0 auto 14px;">
     <div class="brand-text">Ingawe Enterprise</div>
     <p>Building Opportunities, Delivering Excellence</p>
     <p>+27 76 214 8176 &nbsp;|&nbsp; <a href="mailto:nonzwakazim2@gmail.com">nonzwakazim2@gmail.com</a></p>
