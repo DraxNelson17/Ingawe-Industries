@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Admin | Ingawe Enterprise{% endblock %}
+{% block content %}
+<section class="hero" style="padding:50px 24px;"><div class="eyebrow">Private</div><h1 style="font-size:1.8rem;">Contact Form Submissions</h1></section>
+<section><div class="container">
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endif %}{% endwith %}
+{% if not admin_configured %}
+<p class="flash error">Admin access is not configured. Set the INGAWE_ADMIN_PASSWORD environment variable before using this page.</p>
+{% elif not authenticated %}
+<form method="POST" class="admin-login"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><div class="form-group"><label for="password">Admin Password</label><input type="password" id="password" name="password" required></div><button type="submit" class="btn" style="width:100%;">View Messages</button></form>
+{% else %}
+<form method="POST" action="{{ url_for('admin_logout') }}" style="text-align:right;margin-bottom:20px;"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="btn btn-outline">Log Out</button></form>
+{% if messages|length == 0 %}<p style="text-align:center;color:var(--text-muted);">No messages have been submitted yet.</p>{% else %}
+<div style="overflow-x:auto;"><table><thead><tr><th>Date</th><th>Name</th><th>Email</th><th>Phone</th><th>Subject</th><th>Message</th></tr></thead><tbody>
+{% for m in messages %}<tr><td>{{ m['submitted_at'] }}</td><td>{{ m['name'] }}</td><td>{{ m['email'] }}</td><td>{{ m['phone'] }}</td><td>{{ m['subject'] }}</td><td>{{ m['message'] }}</td></tr>{% endfor %}
+</tbody></table></div>{% endif %}{% endif %}
+</div></section>
+{% endblock %}
