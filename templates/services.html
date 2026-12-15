@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}What We Do | Ingawe Enterprise{% endblock %}
+{% block content %}
+<section class="hero" style="padding:60px 24px;"><div class="eyebrow">Capabilities</div><h1 style="font-size:2.1rem;">What We Do</h1></section>
+<section><div class="container"><div class="grid grid-2">
+<div class="card accent"><span class="icon">&#128717;</span><h3>Vending Solutions</h3><p>Placing state-of-the-art, cashless smart vending machines in corporate offices, retail hubs, and educational complexes.</p></div>
+<div class="card accent"><span class="icon">&#128202;</span><h3>Business Development</h3><p>Identifying emerging market opportunities, structuring viable ventures, and scaling operational footprint.</p></div>
+<div class="card accent"><span class="icon">&#129309;</span><h3>Strategic Partnerships</h3><p>Forming strong co-investment and operational alliances with corporate entities, property managers, and vendors.</p></div>
+<div class="card accent"><span class="icon">&#128176;</span><h3>Investment & Business Support</h3><p>Allocating capital to high-yield projects while providing back-office management, logistics, and expansion infrastructure.</p></div>
+</div></div></section>
+<section class="section-alt"><div class="container"><h2 class="section-title">Industries We Serve & Target</h2><div class="gold-rule"></div><br><div class="grid grid-4">
+<div class="card" style="text-align:center;"><h3>Corporate</h3><p>Headquarters, business parks, and executive workplace facilities.</p></div>
+<div class="card" style="text-align:center;"><h3>Retail</h3><p>Shopping centres, transit corridors, and automated micro-markets.</p></div>
+<div class="card" style="text-align:center;"><h3>Technology</h3><p>Smart retail, automated logistics, and tech-enabled business tools.</p></div>
+<div class="card" style="text-align:center;"><h3>Logistics</h3><p>Supply chain infrastructure, distribution hubs, and fulfilment sites.</p></div>
+<div class="card" style="text-align:center;"><h3>Property</h3><p>Commercial real estate, high-density residential, and mixed-use estates.</p></div>
+<div class="card" style="text-align:center;"><h3>Agriculture</h3><p>Agri-processing value chains and sustainable food distribution.</p></div>
+<div class="card" style="text-align:center;"><h3>Renewable Energy</h3><p>Clean power solutions and sustainable facility installations.</p></div>
+<div class="card" style="text-align:center;"><h3>Consulting</h3><p>Business optimisation, joint ventures, and strategic growth support.</p></div>
+</div></div></section>
+<section style="text-align:center;"><div class="container"><h2 class="section-title">Let's Build Something Together</h2><div class="gold-rule"></div><p class="section-sub" style="margin-top:20px;">Whether you're exploring a vending placement, a strategic partnership, or an investment opportunity, we'd love to hear from you.</p><a href="{{ url_for('contact') }}" class="btn">Contact Us</a></div></section>
+{% endblock %}
